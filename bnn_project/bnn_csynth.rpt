@@ -1,0 +1,183 @@
+
+
+================================================================
+== Vitis HLS Report for 'bnn'
+================================================================
+* Date:           Fri Dec 12 00:19:54 2025
+
+* Version:        2025.1 (Build 6135595 on May 21 2025)
+* Project:        bnn.comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.253 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |      292|      292|  2.920 us|  2.920 us|  293|  293|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------------------+------------------------------+---------+---------+----------+----------+-----+-----+------------------------------------------------+
+        |                                         |                              |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+        |                 Instance                |            Module            |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+        +-----------------------------------------+------------------------------+---------+---------+----------+----------+-----+-----+------------------------------------------------+
+        |grp_bnn_Pipeline_VITIS_LOOP_32_1_fu_368  |bnn_Pipeline_VITIS_LOOP_32_1  |      149|      149|  1.490 us|  1.490 us|  129|  129|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_bnn_Pipeline_VITIS_LOOP_72_3_fu_406  |bnn_Pipeline_VITIS_LOOP_72_3  |       84|       84|  0.840 us|  0.840 us|   65|   65|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_bnn_Pipeline_VITIS_LOOP_97_5_fu_426  |bnn_Pipeline_VITIS_LOOP_97_5  |       29|       29|  0.290 us|  0.290 us|   11|   11|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +-----------------------------------------+------------------------------+---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       -|      -|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |      109|    -|   42507|  35007|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|    327|    -|
+|Register         |        -|    -|     834|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |      109|    0|   43341|  35334|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       38|    0|      40|     66|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
+    |                 Instance                |            Module            | BRAM_18K| DSP|   FF  |  LUT  | URAM|
+    +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
+    |grp_bnn_Pipeline_VITIS_LOOP_32_1_fu_368  |bnn_Pipeline_VITIS_LOOP_32_1  |      104|   0|  34923|  28786|    0|
+    |grp_bnn_Pipeline_VITIS_LOOP_72_3_fu_406  |bnn_Pipeline_VITIS_LOOP_72_3  |        4|   0|    471|    601|    0|
+    |grp_bnn_Pipeline_VITIS_LOOP_97_5_fu_426  |bnn_Pipeline_VITIS_LOOP_97_5  |        0|   0|    249|    262|    0|
+    |control_s_axi_U                          |control_s_axi                 |        1|   0|    464|    346|    0|
+    |grp_popcount_fu_766                      |popcount                      |        0|   0|   1600|   1253|    0|
+    |grp_popcount_fu_770                      |popcount                      |        0|   0|   1600|   1253|    0|
+    |grp_popcount_fu_774                      |popcount                      |        0|   0|   1600|   1253|    0|
+    |grp_popcount_fu_778                      |popcount                      |        0|   0|   1600|   1253|    0|
+    +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
+    |Total                                    |                              |      109|   0|  42507|  35007|    0|
+    +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +-----------------------+-----+-----------+-----+-----------+
+    |          Name         | LUT | Input Size| Bits| Total Bits|
+    +-----------------------+-----+-----------+-----+-----------+
+    |IN_r_address0_local    |  117|         26|    5|        130|
+    |ap_NS_fsm              |  142|         32|    1|         32|
+    |grp_popcount_fu_766_n  |   20|          4|   32|        128|
+    |grp_popcount_fu_770_n  |   20|          4|   32|        128|
+    |grp_popcount_fu_774_n  |   14|          3|   32|         96|
+    |grp_popcount_fu_778_n  |   14|          3|   32|         96|
+    +-----------------------+-----+-----------+-----+-----------+
+    |Total                  |  327|         72|  134|        610|
+    +-----------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------------+----+----+-----+-----------+
+    |                         Name                         | FF | LUT| Bits| Const Bits|
+    +------------------------------------------------------+----+----+-----+-----------+
+    |IN_r_load_10_reg_603                                  |  32|   0|   32|          0|
+    |IN_r_load_11_reg_613                                  |  32|   0|   32|          0|
+    |IN_r_load_12_reg_623                                  |  32|   0|   32|          0|
+    |IN_r_load_13_reg_633                                  |  32|   0|   32|          0|
+    |IN_r_load_14_reg_643                                  |  32|   0|   32|          0|
+    |IN_r_load_15_reg_653                                  |  32|   0|   32|          0|
+    |IN_r_load_16_reg_663                                  |  32|   0|   32|          0|
+    |IN_r_load_17_reg_673                                  |  32|   0|   32|          0|
+    |IN_r_load_18_reg_683                                  |  32|   0|   32|          0|
+    |IN_r_load_19_reg_693                                  |  32|   0|   32|          0|
+    |IN_r_load_1_reg_513                                   |  32|   0|   32|          0|
+    |IN_r_load_20_reg_703                                  |  32|   0|   32|          0|
+    |IN_r_load_21_reg_713                                  |  32|   0|   32|          0|
+    |IN_r_load_22_reg_723                                  |  32|   0|   32|          0|
+    |IN_r_load_23_reg_733                                  |  32|   0|   32|          0|
+    |IN_r_load_24_reg_743                                  |  32|   0|   32|          0|
+    |IN_r_load_2_reg_523                                   |  32|   0|   32|          0|
+    |IN_r_load_3_reg_533                                   |  32|   0|   32|          0|
+    |IN_r_load_4_reg_543                                   |  32|   0|   32|          0|
+    |IN_r_load_5_reg_553                                   |  32|   0|   32|          0|
+    |IN_r_load_6_reg_563                                   |  32|   0|   32|          0|
+    |IN_r_load_7_reg_573                                   |  32|   0|   32|          0|
+    |IN_r_load_8_reg_583                                   |  32|   0|   32|          0|
+    |IN_r_load_9_reg_593                                   |  32|   0|   32|          0|
+    |IN_r_load_reg_503                                     |  32|   0|   32|          0|
+    |ap_CS_fsm                                             |  31|   0|   31|          0|
+    |grp_bnn_Pipeline_VITIS_LOOP_32_1_fu_368_ap_start_reg  |   1|   0|    1|          0|
+    |grp_bnn_Pipeline_VITIS_LOOP_72_3_fu_406_ap_start_reg  |   1|   0|    1|          0|
+    |grp_bnn_Pipeline_VITIS_LOOP_97_5_fu_426_ap_start_reg  |   1|   0|    1|          0|
+    +------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                 | 834|   0|  834|          0|
+    +------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------------+-----+-----+------------+--------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|       control|         array|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|       control|         array|
+|s_axi_control_AWADDR   |   in|   10|       s_axi|       control|         array|
+|s_axi_control_WVALID   |   in|    1|       s_axi|       control|         array|
+|s_axi_control_WREADY   |  out|    1|       s_axi|       control|         array|
+|s_axi_control_WDATA    |   in|   32|       s_axi|       control|         array|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|       control|         array|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|       control|         array|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|       control|         array|
+|s_axi_control_ARADDR   |   in|   10|       s_axi|       control|         array|
+|s_axi_control_RVALID   |  out|    1|       s_axi|       control|         array|
+|s_axi_control_RREADY   |   in|    1|       s_axi|       control|         array|
+|s_axi_control_RDATA    |  out|   32|       s_axi|       control|         array|
+|s_axi_control_RRESP    |  out|    2|       s_axi|       control|         array|
+|s_axi_control_BVALID   |  out|    1|       s_axi|       control|         array|
+|s_axi_control_BREADY   |   in|    1|       s_axi|       control|         array|
+|s_axi_control_BRESP    |  out|    2|       s_axi|       control|         array|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|           bnn|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|           bnn|  return value|
++-----------------------+-----+-----+------------+--------------+--------------+
+
